@@ -1,0 +1,26 @@
+JXE GLORY OB56 - Fix Notes
+
+Applied:
+1. Fixed users.json loading so an existing admin password hash is preserved.
+   Previously, every load could reset the admin account password to the default
+   ADMIN_PASSWORD value and rewrite the user record.
+2. Fixed the start-guild insufficient-credit path when the session user record
+   no longer exists. It now returns a clean 401 response instead of raising
+   AttributeError.
+3. Added SameSite=Lax to the regular login session cookie for consistency.
+
+Validation:
+- All Python source files pass Python compilation.
+- Inline JavaScript in all HTML templates passes Node syntax checking.
+- Regression check confirms existing admin hash and other user records survive
+  load_users().
+
+Important deployment note:
+Set ADMIN_PASSWORD to a strong secret in the hosting environment before
+deploying. The project still uses its existing SHA-256 password storage scheme;
+a future security upgrade should migrate password hashes to a salted password
+hashing algorithm without breaking existing accounts.
+
+Runtime API integrations were not exercised because this environment does not
+have all third-party packages and external game services available. A successful
+syntax check does not guarantee external service compatibility.
